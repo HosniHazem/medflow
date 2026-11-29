@@ -6,3 +6,5 @@
 
 # Files the app writes at runtime (generated prescriptions, attachments)
 /public/uploads/
+
+*.tsbuildinfo
