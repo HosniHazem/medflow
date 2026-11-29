@@ -1,0 +1,9 @@
+# Keep local files and secrets out of the Docker build context
+.git
+.github
+node_modules
+.next
+.env
+.env.*
+*.log
+e2e

@@ -1,0 +1,20 @@
+version: 2
+updates:
+  # Weekly minor and patch updates, grouped into one pull request
+  # (replaces the old dependency-updates workflow, which GitHub Actions was not allowed to run).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -9,8 +9,8 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 COPY prisma ./prisma/
 
-# Install dependencies
-RUN npm ci --only=production && \
+# Install all dependencies: next build needs the dev tooling (TypeScript, Tailwind, PostCSS)
+RUN npm ci && \
     npm cache clean --force
 
 # Stage 2: Builder
@@ -29,8 +29,13 @@ ENV NODE_ENV production
 # Generate Prisma Client
 RUN npx prisma generate
 
-# Build the application
-RUN npm run build
+# Build the application.
+# next build needs these variables set but never connects or signs anything with them.
+# They exist only for this one command and are not kept in the image;
+# the real values are supplied when the container runs.
+RUN NEXTAUTH_SECRET=build-placeholder \
+    DATABASE_URL=postgresql://build:build@localhost:5432/build \
+    npm run build
 
 # Stage 3: Runner
 FROM node:18-alpine AS runner
