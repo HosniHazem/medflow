@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 
-export default function PasswordResetAcceptPage() {
+function PasswordResetAcceptForm() {
   const searchParams = useSearchParams();
   const tokenFromUrl = searchParams?.get('token') ?? '';
   const router = useRouter();
@@ -52,5 +52,15 @@ export default function PasswordResetAcceptPage() {
         {message && <p className="text-sm mt-2">{message}</p>}
       </form>
     </div>
+  );
+}
+
+// useSearchParams() must sit inside a Suspense boundary, or Next.js 14.2 cannot
+// prerender the page and the build fails.
+export default function PasswordResetAcceptPage() {
+  return (
+    <Suspense fallback={null}>
+      <PasswordResetAcceptForm />
+    </Suspense>
   );
 }

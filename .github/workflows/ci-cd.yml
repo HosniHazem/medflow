@@ -7,7 +7,7 @@ on:
     branches: [main, develop]
 
 env:
-  NODE_VERSION: '18'
+  NODE_VERSION: '22'
 
 # Deployment is not done here: Vercel's GitHub integration deploys every push
 # (production from main, previews from pull requests).
